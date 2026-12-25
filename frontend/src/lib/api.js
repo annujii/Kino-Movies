@@ -3,9 +3,8 @@ import { API_BASE } from "./constants";
 const DEFAULT_TIMEOUT_MS = 10000;
 const MAX_MEM_CACHE = 200;
 
-// Lightweight in-isolate cache + single-flight deduplication (huge speedup on Cloudflare Workers & SSR!)
+// Lightweight plain-JSON in-isolate cache (NEVER share Promises/I/O across Cloudflare Worker requests!)
 const memCache = (globalThis.__SH_API_CACHE ??= new Map());
-const inflightMap = (globalThis.__SH_API_INFLIGHT ??= new Map());
 
 function cacheGet(key) {
   const entry = memCache.get(key);
@@ -38,51 +37,43 @@ async function safeFetchJson(path, { timeoutMs = DEFAULT_TIMEOUT_MS, revalidate 
   if (cacheTtlMs > 0) {
     const hit = cacheGet(cacheKey);
     if (hit) return { data: hit, error: null, status: 200 };
-    const existing = inflightMap.get(cacheKey);
-    if (existing) return existing;
   }
 
-  const run = (async () => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    const url = `${API_BASE}${path}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const url = `${API_BASE}${path}`;
 
-    try {
-      const res = await fetch(url, { cache: "no-store", signal: controller.signal });
-      if (!res.ok) {
-        let detail = `Request failed (${res.status})`;
-        try {
-          const errBody = await res.json();
-          if (errBody?.detail) detail = String(errBody.detail);
-        } catch {
-          // ignore JSON parse error
-        }
-        const stale = cacheTtlMs > 0 ? cacheGetStale(cacheKey) : null;
-        if (stale) return { data: stale, error: null, status: 200 };
-        return { data: null, error: detail, status: res.status };
+  try {
+    const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+    if (!res.ok) {
+      let detail = `Request failed (${res.status})`;
+      try {
+        const errBody = await res.json();
+        if (errBody?.detail) detail = String(errBody.detail);
+      } catch {
+        // ignore JSON parse error
       }
-      const data = await res.json();
-      if (cacheTtlMs > 0) cacheSet(cacheKey, data, cacheTtlMs);
-      return { data, error: null, status: res.status };
-    } catch (err) {
       const stale = cacheTtlMs > 0 ? cacheGetStale(cacheKey) : null;
       if (stale) return { data: stale, error: null, status: 200 };
-      const isTimeout = err?.name === "AbortError";
-      return {
-        data: null,
-        error: isTimeout
-          ? "Server response timed out. Please try again."
-          : "Backend API is unreachable. Ensure FastAPI server is running.",
-        status: isTimeout ? 504 : 503,
-      };
-    } finally {
-      clearTimeout(timer);
-      if (cacheTtlMs > 0) inflightMap.delete(cacheKey);
+      return { data: null, error: detail, status: res.status };
     }
-  })();
-
-  if (cacheTtlMs > 0) inflightMap.set(cacheKey, run);
-  return run;
+    const data = await res.json();
+    if (cacheTtlMs > 0) cacheSet(cacheKey, data, cacheTtlMs);
+    return { data, error: null, status: res.status };
+  } catch (err) {
+    const stale = cacheTtlMs > 0 ? cacheGetStale(cacheKey) : null;
+    if (stale) return { data: stale, error: null, status: 200 };
+    const isTimeout = err?.name === "AbortError";
+    return {
+      data: null,
+      error: isTimeout
+        ? "Server response timed out. Please try again."
+        : "Backend API is unreachable. Ensure FastAPI server is running.",
+      status: isTimeout ? 504 : 503,
+    };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function fetchHome() {

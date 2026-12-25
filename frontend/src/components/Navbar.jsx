@@ -93,7 +93,7 @@ export default function Navbar() {
     <>
       {/* 100% solid opaque header — ZERO poster bleed, crisp colorful bottom strip */}
       <header
-        className="fixed top-0 inset-x-0 z-50 h-[72px]"
+        className="fixed top-0 inset-x-0 z-[70] h-[72px]"
         style={{ backgroundColor: "#07090D" }}
       >
         <div
