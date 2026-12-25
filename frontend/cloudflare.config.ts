@@ -2,7 +2,7 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 
 export default defineConfig({
   worker: defineWorker({
-    name: "streamhub-web",
+    name: "kinomovies",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-25",
     observability: {
