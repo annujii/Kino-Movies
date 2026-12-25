@@ -30,13 +30,25 @@ export default async function LatestPage({ searchParams }) {
     fetchSyncStatus(),
   ]);
 
-  const tabs = [
-    { label: "All latest", href: "/latest", active: type === "all" && !language },
-    { label: "Movies", href: "/latest?type=movie", active: type === "movie" && !language },
-    { label: "Series", href: "/latest?type=tv", active: type === "tv" && !language },
-    { label: "Hindi", href: "/latest?language=hindi", active: language === "hindi" },
-    { label: "Tamil", href: "/latest?language=tamil", active: language === "tamil" },
-    { label: "Telugu", href: "/latest?language=telugu", active: language === "telugu" },
+  const buildHref = (nextType, nextLang) => {
+    const qs = new URLSearchParams();
+    if (nextType && nextType !== "all") qs.set("type", nextType);
+    if (nextLang) qs.set("language", nextLang);
+    const s = qs.toString();
+    return s ? `/latest?${s}` : "/latest";
+  };
+
+  const typeTabs = [
+    { label: "All latest", href: buildHref("all", language), active: type === "all" },
+    { label: "Movies", href: buildHref("movie", language), active: type === "movie" },
+    { label: "Series", href: buildHref("tv", language), active: type === "tv" },
+  ];
+
+  const langTabs = [
+    { label: "All languages", href: buildHref(type, ""), active: !language },
+    { label: "Hindi", href: buildHref(type, "hindi"), active: language === "hindi" },
+    { label: "Tamil", href: buildHref(type, "tamil"), active: language === "tamil" },
+    { label: "Telugu", href: buildHref(type, "telugu"), active: language === "telugu" },
   ];
 
   return (
@@ -51,20 +63,39 @@ export default async function LatestPage({ searchParams }) {
         <LiveSyncBadge initialStatus={syncStatus} compact />
       </div>
 
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        {tabs.map((t) => (
-          <Link
-            key={t.label}
-            href={t.href}
-            className={`shrink-0 px-4 py-2 rounded-full text-[14px] font-semibold border transition ${
-              t.active
-                ? "bg-[var(--text)] border-[var(--text)] text-[var(--bg)]"
-                : "border-[var(--line)] text-[var(--text-2)] hover:border-white/40 hover:text-[var(--text)]"
-            }`}
-          >
-            {t.label}
-          </Link>
-        ))}
+      <div className="space-y-3">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          {typeTabs.map((t) => (
+            <Link
+              key={t.label}
+              href={t.href}
+              prefetch={false}
+              className={`shrink-0 px-4 py-2 rounded-full text-[14px] font-semibold border transition ${
+                t.active
+                  ? "bg-[var(--text)] border-[var(--text)] text-[var(--bg)]"
+                  : "border-[var(--line)] text-[var(--text-2)] hover:border-white/40 hover:text-[var(--text)]"
+              }`}
+            >
+              {t.label}
+            </Link>
+          ))}
+        </div>
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          {langTabs.map((t) => (
+            <Link
+              key={t.label}
+              href={t.href}
+              prefetch={false}
+              className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition ${
+                t.active
+                  ? "border-[var(--accent)] text-[var(--accent)]"
+                  : "border-[var(--line)] text-[var(--muted)] hover:border-white/35 hover:text-[var(--text)]"
+              }`}
+            >
+              {t.label}
+            </Link>
+          ))}
+        </div>
       </div>
 
       <CatalogGrid

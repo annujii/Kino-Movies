@@ -183,8 +183,8 @@ PROVIDERS: list[dict] = [
     {
         "id": "autoembed",
         "name": "AutoEmbed",
-        "tag": "Fast HD Backup",
-        "tier": "core",
+        "tag": "HD Backup",
+        "tier": "extras",
         "multi_audio": False,
         "probe_url": "https://autoembed.me/movie/tmdb/550",
         "movie": lambda tid, iid: f"https://autoembed.me/movie/tmdb/{tid}",
@@ -1611,6 +1611,129 @@ def _public_sync_status() -> dict:
 @app.get("/api/sync/status")
 def sync_status():
     return _public_sync_status()
+
+
+_HOME_CACHE: tuple[float, Optional[dict]] = (0.0, None)
+_HOME_TTL = 300
+_HOME_LOCK = asyncio.Lock()
+
+
+def _slim_items(items: list[dict], limit: int = 12, keep_backdrop: bool = False) -> list[dict]:
+    out = []
+    for x in (items or [])[:limit]:
+        if not isinstance(x, dict):
+            continue
+        if keep_backdrop:
+            out.append(x)
+        else:
+            out.append({
+                "id": x.get("id"),
+                "media_type": x.get("media_type"),
+                "title": x.get("title"),
+                "year": x.get("year"),
+                "rating": x.get("rating"),
+                "primary_genre": x.get("primary_genre"),
+                "poster_url": x.get("poster_url"),
+                "language_name": x.get("language_name"),
+                "original_language": x.get("original_language"),
+                "hindi_dubbed": x.get("hindi_dubbed"),
+                "available_languages": x.get("available_languages"),
+                "audio_tags": x.get("audio_tags"),
+                "overview": (x.get("overview") or "")[:180],
+            })
+    return out
+
+
+@app.get("/api/home")
+async def home_bundle():
+    """Single combined payload for the Home page — replaces 19 parallel cross-origin calls."""
+    global _HOME_CACHE
+    stored_at, cached = _HOME_CACHE
+    if cached is not None and (time.time() - stored_at) < _HOME_TTL:
+        return cached
+
+    async with _HOME_LOCK:
+        stored_at, cached = _HOME_CACHE
+        if cached is not None and (time.time() - stored_at) < _HOME_TTL:
+            return cached
+
+        async def _safe(coro, default):
+            try:
+                return await coro
+            except Exception as exc:
+                logger.warning("home_bundle sub-call failed: %s", exc)
+                return default
+
+        empty = {"items": [], "page": 1, "total_pages": 1, "total_results": 0}
+        (
+            trending,
+            hindi_all,
+            hindi_series,
+            hindi_movies,
+            latest_data,
+            series_data,
+            scifi_data,
+            crime_data,
+            comedy_data,
+            action_data,
+            thriller_data,
+            horror_data,
+            drama_data,
+            korean_data,
+            romance_data,
+            fantasy_data,
+            top_rated_data,
+            anime_data,
+        ) = await asyncio.gather(
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language="hindi", genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="tv", q=None, language="hindi", genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="movie", q=None, language="hindi", genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(latest(media_type="all", language=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="tv", q=None, language=None, genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="science-fiction", year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="crime", year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="comedy", year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="action", year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="thriller", year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="horror", year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="drama", year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language="korean", genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="romance", year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="fantasy", year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="top_rated", media_type="all", q=None, language=None, genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(anime_api.anime_catalog(category="trending", genre=None, format=None, year=None, q=None, page=1, per_page=12), {"items": []}),
+        )
+
+        payload = {
+            "trending": _slim_items(trending.get("items"), 12, keep_backdrop=True),
+            "hindi_all": _slim_items(hindi_all.get("items"), 12),
+            "hindi_series": _slim_items(hindi_series.get("items"), 12),
+            "hindi_movies": _slim_items(hindi_movies.get("items"), 12),
+            "latest": _slim_items(latest_data.get("items"), 12),
+            "series": _slim_items(series_data.get("items"), 12),
+            "scifi": _slim_items(scifi_data.get("items"), 12),
+            "crime": _slim_items(crime_data.get("items"), 12),
+            "comedy": _slim_items(comedy_data.get("items"), 12),
+            "action": _slim_items(action_data.get("items"), 12),
+            "thriller": _slim_items(thriller_data.get("items"), 12),
+            "horror": _slim_items(horror_data.get("items"), 12),
+            "drama": _slim_items(drama_data.get("items"), 12),
+            "korean": _slim_items(korean_data.get("items"), 12),
+            "romance": _slim_items(romance_data.get("items"), 12),
+            "fantasy": _slim_items(fantasy_data.get("items"), 12),
+            "top_rated": _slim_items(top_rated_data.get("items"), 12),
+            "anime": (anime_data.get("items") or [])[:12],
+            "sync_status": _public_sync_status(),
+            "total_results": trending.get("total_results", 0),
+            "total_pages": trending.get("total_pages", 1),
+        }
+
+        if payload["trending"]:
+            _HOME_CACHE = (time.time(), payload)
+        elif cached is not None:
+            return cached
+        return payload
 
 
 @app.post("/api/sync/now")

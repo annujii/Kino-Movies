@@ -120,6 +120,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={false}
                   className={`px-3.5 py-1.5 rounded-full text-[14px] font-medium transition-colors duration-200 whitespace-nowrap border ${
                     active
                       ? "text-[#07090D] font-semibold"
@@ -175,6 +176,7 @@ export default function Navbar() {
                         <Link
                           key={lang.slug}
                           href={`/language/${lang.slug}`}
+                          prefetch={false}
                           className="py-1.5 text-[14.5px] text-[var(--text-2)] hover:text-[#FFC46B] transition-colors"
                         >
                           {lang.label}
@@ -191,6 +193,7 @@ export default function Navbar() {
                         <Link
                           key={genre.slug}
                           href={`/genre/${genre.slug}`}
+                          prefetch={false}
                           className="py-1.5 text-[14.5px] text-[var(--text-2)] hover:text-[#FF8A7A] transition-colors"
                         >
                           {genre.label}
@@ -228,6 +231,7 @@ export default function Navbar() {
 
             <Link
               href="/watchlist"
+              prefetch={false}
               className={`hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-[13px] font-semibold border transition whitespace-nowrap shrink-0 ${
                 pathname === "/watchlist"
                   ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)]"
@@ -306,6 +310,7 @@ export default function Navbar() {
                       <Link
                         key={item.href}
                         href={item.href}
+                        prefetch={false}
                         className={`px-4 py-2.5 rounded-full text-[14px] font-medium text-center border transition-colors ${
                           active
                             ? "text-[#07090D] font-semibold"

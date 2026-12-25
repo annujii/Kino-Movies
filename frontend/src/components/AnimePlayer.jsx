@@ -169,7 +169,6 @@ export default function AnimePlayer({
     if (probing) return;
     setProbing(true);
     try {
-      const probeRes = await fetch(`${API_BASE}/api/anime/providers/probe`, { method: "POST" });
       const res = await fetch(
         `${API_BASE}/api/anime/details/${anime.id}?ep=${currentEpisode}&audio=${audio}`
       );
@@ -177,10 +176,7 @@ export default function AnimePlayer({
         const data = await res.json();
         if (data.servers?.length) setServerList(data.servers);
       }
-      notify(
-        probeRes.ok ? "Anime servers rechecked." : "Latest auto-checked anime servers loaded.",
-        probeRes.ok ? "success" : "info"
-      );
+      notify("Latest auto-checked anime servers loaded.", "success");
     } catch {
       notify("Could not recheck anime servers.", "info");
     } finally {
@@ -408,7 +404,7 @@ export default function AnimePlayer({
                 disabled={probing}
                 className="px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[13px] text-[var(--text-2)] hover:border-[var(--text)] transition-colors disabled:opacity-50"
               >
-                {probing ? "Probing..." : "Recheck"}
+                {probing ? "Refreshing..." : "Refresh"}
               </button>
             </div>
 

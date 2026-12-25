@@ -68,22 +68,22 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2 space-y-3.5">
             <h4 className="text-[14px] font-semibold text-[var(--text)]">Navigate</h4>
             <ul className="space-y-2.5 text-[14px] text-[var(--muted)]">
-              <li><Link href="/" className="hover:text-[var(--text)] transition">Discover</Link></li>
-              <li><Link href="/latest" className="hover:text-[var(--text)] transition">Latest</Link></li>
-              <li><Link href="/trending" className="hover:text-[var(--text)] transition">Top charts</Link></li>
-              <li><Link href="/movies" className="hover:text-[var(--text)] transition">Movies</Link></li>
-              <li><Link href="/series" className="hover:text-[var(--text)] transition">Series</Link></li>
-              <li><Link href="/anime" className="hover:text-[var(--text)] transition">Anime</Link></li>
+              <li><Link href="/" prefetch={false} className="hover:text-[var(--text)] transition">Discover</Link></li>
+              <li><Link href="/latest" prefetch={false} className="hover:text-[var(--text)] transition">Latest</Link></li>
+              <li><Link href="/trending" prefetch={false} className="hover:text-[var(--text)] transition">Top charts</Link></li>
+              <li><Link href="/movies" prefetch={false} className="hover:text-[var(--text)] transition">Movies</Link></li>
+              <li><Link href="/series" prefetch={false} className="hover:text-[var(--text)] transition">Series</Link></li>
+              <li><Link href="/anime" prefetch={false} className="hover:text-[var(--text)] transition">Anime</Link></li>
             </ul>
           </div>
 
           <div className="col-span-1 md:col-span-2 space-y-3.5">
             <h4 className="text-[14px] font-semibold text-[var(--text)]">Tools</h4>
             <ul className="space-y-2.5 text-[14px] text-[var(--muted)]">
-              <li><Link href="/catalog" className="hover:text-[var(--text)] transition">Browse all</Link></li>
-              <li><Link href="/roulette" className="hover:text-[var(--text)] transition">Roulette</Link></li>
-              <li><Link href="/watchlist" className="hover:text-[var(--text)] transition">Watchlist</Link></li>
-              <li><Link href="/catalog?category=top_rated" className="hover:text-[var(--text)] transition">Top rated</Link></li>
+              <li><Link href="/catalog" prefetch={false} className="hover:text-[var(--text)] transition">Browse all</Link></li>
+              <li><Link href="/roulette" prefetch={false} className="hover:text-[var(--text)] transition">Roulette</Link></li>
+              <li><Link href="/watchlist" prefetch={false} className="hover:text-[var(--text)] transition">Watchlist</Link></li>
+              <li><Link href="/catalog?category=top_rated" prefetch={false} className="hover:text-[var(--text)] transition">Top rated</Link></li>
             </ul>
           </div>
 
@@ -92,7 +92,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-[14px] text-[var(--muted)]">
               {LANGUAGES.slice(0, 6).map((l) => (
                 <li key={l.slug}>
-                  <Link href={`/language/${l.slug}`} className="hover:text-[var(--text)] transition">
+                  <Link href={`/language/${l.slug}`} prefetch={false} className="hover:text-[var(--text)] transition">
                     {l.label}
                   </Link>
                 </li>
@@ -105,7 +105,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-[14px] text-[var(--muted)]">
               {POPULAR_GENRES.slice(0, 6).map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/genre/${g.slug}`} className="hover:text-[var(--text)] transition">
+                  <Link href={`/genre/${g.slug}`} prefetch={false} className="hover:text-[var(--text)] transition">
                     {g.label}
                   </Link>
                 </li>

@@ -10,10 +10,8 @@ import Pagination from "@/components/Pagination";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import TopTenStrip from "@/components/TopTenStrip";
 import {
-  fetchAnimeCatalog,
   fetchCatalog,
-  fetchLatest,
-  fetchSyncStatus,
+  fetchHome,
 } from "@/lib/api";
 import { buildItemListSchema, safeJsonLd } from "@/lib/schema";
 
@@ -25,51 +23,66 @@ export default async function HomePage({ searchParams }) {
   const page = Math.max(1, Number(sp.page || 1) || 1);
   const isHome = !q && page === 1;
 
-  const [
-    data,
-    hindiAllData,
-    hindiSeriesData,
-    hindiMoviesData,
-    latestData,
-    syncStatus,
-    seriesData,
-    scifiData,
-    crimeData,
-    comedyData,
-    actionData,
-    thrillerData,
-    horrorData,
-    dramaData,
-    koreanData,
-    romanceData,
-    fantasyData,
-    topRatedData,
-    animeItems,
-  ] = await Promise.all([
-    fetchCatalog({
+  let data = { items: [], page, total_pages: 1, total_results: 0, error: null };
+  let hindiAllData = null;
+  let hindiSeriesData = null;
+  let hindiMoviesData = null;
+  let latestData = null;
+  let syncStatus = null;
+  let seriesData = null;
+  let scifiData = null;
+  let crimeData = null;
+  let comedyData = null;
+  let actionData = null;
+  let thrillerData = null;
+  let horrorData = null;
+  let dramaData = null;
+  let koreanData = null;
+  let romanceData = null;
+  let fantasyData = null;
+  let topRatedData = null;
+  let animeItems = [];
+
+  if (isHome) {
+    // 1 single fast request instead of 19 parallel cross-origin requests!
+    const { data: bundle, error } = await fetchHome();
+    if (bundle && Array.isArray(bundle.trending)) {
+      data = {
+        items: bundle.trending,
+        page: 1,
+        total_pages: bundle.total_pages || 1,
+        total_results: bundle.total_results || bundle.trending.length,
+        error: null,
+      };
+      hindiAllData = { items: bundle.hindi_all || [] };
+      hindiSeriesData = { items: bundle.hindi_series || [] };
+      hindiMoviesData = { items: bundle.hindi_movies || [] };
+      latestData = { items: bundle.latest || [] };
+      syncStatus = bundle.sync_status || null;
+      seriesData = { items: bundle.series || [] };
+      scifiData = { items: bundle.scifi || [] };
+      crimeData = { items: bundle.crime || [] };
+      comedyData = { items: bundle.comedy || [] };
+      actionData = { items: bundle.action || [] };
+      thrillerData = { items: bundle.thriller || [] };
+      horrorData = { items: bundle.horror || [] };
+      dramaData = { items: bundle.drama || [] };
+      koreanData = { items: bundle.korean || [] };
+      romanceData = { items: bundle.romance || [] };
+      fantasyData = { items: bundle.fantasy || [] };
+      topRatedData = { items: bundle.top_rated || [] };
+      animeItems = bundle.anime || [];
+    } else {
+      data = await fetchCatalog({ category: "trending", page: 1 });
+      if (!data.error && error) data.error = error;
+    }
+  } else {
+    data = await fetchCatalog({
       category: "trending",
       q: q || undefined,
       page,
-    }),
-    isHome ? fetchCatalog({ language: "hindi", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ language: "hindi", media_type: "tv", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ language: "hindi", media_type: "movie", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchLatest({ media_type: "all", page: 1 }) : Promise.resolve(null),
-    fetchSyncStatus(),
-    isHome ? fetchCatalog({ category: "trending", media_type: "tv", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ genre: "science-fiction", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ genre: "crime", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ genre: "comedy", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ genre: "action", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ genre: "thriller", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ genre: "horror", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ genre: "drama", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ language: "korean", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ genre: "romance", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ genre: "fantasy", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchCatalog({ category: "top_rated", page: 1 }) : Promise.resolve(null),
-    isHome ? fetchAnimeCatalog({ category: "trending", page: 1 }) : Promise.resolve([]),
-  ]);
+    });
+  }
 
   const schema = buildItemListSchema(
     q ? `Search Results for ${q}` : "Trending Movies & TV Series",

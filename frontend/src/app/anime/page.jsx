@@ -193,14 +193,15 @@ export default async function AnimeHubPage({ searchParams }) {
           </div>
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex items-center gap-2 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar pb-1">
             {TABS.map((t) => {
               const active = !q && !genre && category === t.key;
               return (
                 <Link
                   key={t.key}
                   href={`/anime?category=${t.key}`}
-                  className={`shrink-0 px-4 py-2 rounded-full text-[14px] font-medium border transition-colors ${
+                  prefetch={false}
+                  className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[14px] font-medium border transition-colors ${
                     active
                       ? "bg-[var(--text)] text-[var(--bg)] border-[var(--text)] font-semibold"
                       : "bg-transparent border-[var(--line)] text-[var(--text-2)] hover:border-[var(--text)] hover:text-[var(--text)]"
@@ -213,10 +214,11 @@ export default async function AnimeHubPage({ searchParams }) {
           </div>
 
           {/* Genre Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex items-center gap-2 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar pb-1">
             <Link
               href={`/anime?category=${category}`}
-              className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] border transition-colors ${
+              prefetch={false}
+              className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[13px] border transition-colors ${
                 !genre
                   ? "border-[var(--accent)] text-[var(--accent)]"
                   : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--text-2)]"
@@ -228,7 +230,8 @@ export default async function AnimeHubPage({ searchParams }) {
               <Link
                 key={g}
                 href={`/anime?genre=${encodeURIComponent(g)}`}
-                className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] border transition-colors ${
+                prefetch={false}
+                className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[13px] border transition-colors ${
                   genre === g
                     ? "border-[var(--accent)] text-[var(--accent)]"
                     : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--text-2)]"

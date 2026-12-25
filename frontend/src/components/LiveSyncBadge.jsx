@@ -54,22 +54,8 @@ export default function LiveSyncBadge({ initialStatus = null, compact = false })
     if (syncing) return;
     setSyncing(true);
     try {
-      const res = await fetch(`${API_BASE}/api/sync/now`, { method: "POST" });
-      if (res.ok) {
-        const data = await res.json();
-        setStatus(data);
-        if (data.triggered) {
-          lastSyncRef.current = data.last_sync_at || lastSyncRef.current;
-          notify("Catalog synced", "success");
-          router.refresh();
-        }
-      } else if (res.status === 401) {
-        // Manual sync requires admin token; refresh latest cached status cleanly
-        await loadStatus();
-        notify("Auto-sync runs automatically in the background.", "info");
-      }
-    } catch {
-      // ignore transient error
+      await loadStatus();
+      notify("Auto-sync runs automatically in the background every 30 min.", "info");
     } finally {
       setSyncing(false);
     }

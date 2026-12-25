@@ -318,31 +318,19 @@ export default function WatchPlayer({
     if (probing) return;
     setProbing(true);
     try {
-      const probeRes = await fetch(`${API_BASE}/api/providers/probe`, { method: "POST" });
-      if (probeRes.ok || probeRes.status === 401) {
-        const probeData = probeRes.ok ? await probeRes.json() : null;
-        const streamRes = await fetch(
-          `${API_BASE}/api/streams/${item.media_type}/${item.id}?season=${season}&episode=${episode}&preferred_lang=${encodeURIComponent(activeLang)}`
-        );
-        if (streamRes.ok) {
-          const streamData = await streamRes.json();
-          if (streamData.servers?.length) {
-            setServerList(streamData.servers);
-            setActiveIdx(0);
-          }
+      const streamRes = await fetch(
+        `${API_BASE}/api/streams/${item.media_type}/${item.id}?season=${season}&episode=${episode}&preferred_lang=${encodeURIComponent(activeLang)}`
+      );
+      if (streamRes.ok) {
+        const streamData = await streamRes.json();
+        if (streamData.servers?.length) {
+          setServerList(streamData.servers);
+          setActiveIdx(0);
         }
-        notify(
-          probeData
-            ? probeData.triggered
-              ? `Health updated: ${probeData.live} Live, ${probeData.offline} Offline`
-              : probeData.message || "Servers checked recently"
-            : "Latest auto-checked server list loaded.",
-          probeData ? "success" : "info"
-        );
-        router.refresh();
       }
+      notify("Latest auto-checked server list loaded.", "success");
     } catch {
-      notify("Could not recheck server health right now.", "info");
+      notify("Could not refresh servers right now.", "info");
     } finally {
       setProbing(false);
     }
@@ -466,11 +454,18 @@ export default function WatchPlayer({
             ) : activeServer ? (
               <>
                 {loading && (
-                  <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center bg-[var(--bg)]/92 text-center gap-3">
+                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[var(--bg)]/94 text-center gap-3 px-4">
                     <div className="w-8 h-8 rounded-full border-2 border-[var(--line)] border-t-[var(--accent)] animate-spin" />
                     <div className="text-[14px] text-[var(--text-2)]">
                       Connecting to {activeServer.provider}...
                     </div>
+                    <button
+                      type="button"
+                      onClick={handleNextServer}
+                      className="btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-1"
+                    >
+                      Slow? Try next server →
+                    </button>
                   </div>
                 )}
                 <iframe
@@ -676,7 +671,7 @@ export default function WatchPlayer({
                   disabled={probing}
                   className="px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[13px] text-[var(--text-2)] hover:border-[var(--text)] transition-colors disabled:opacity-50"
                 >
-                  {probing ? "Probing..." : "Recheck"}
+                  {probing ? "Refreshing..." : "Refresh"}
                 </button>
                 <button
                   type="button"

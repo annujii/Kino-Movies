@@ -184,7 +184,7 @@ export default function HeroSpotlight({ items = [] }) {
           {/* Left Content */}
           <div className="flex-1 min-w-0 flex flex-col justify-between h-full lg:justify-center gap-6">
             <div className="flex items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/14 bg-[#07090D]/55 backdrop-blur-md text-[13px] text-[var(--text-2)] animate-rise stagger-1">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/14 bg-[#07090D]/55 text-[13px] text-[var(--text-2)]">
                 <span
                   className="w-2 h-2 rounded-full accent-transition shrink-0 dot-pulse"
                   style={{ backgroundColor: "var(--accent)" }}
@@ -201,11 +201,11 @@ export default function HeroSpotlight({ items = [] }) {
             </div>
 
             <div key={active.id} className="max-w-2xl space-y-4">
-              <h1 className="animate-rise stagger-2 font-editorial font-normal text-[44px] sm:text-[60px] lg:text-[72px] leading-[0.98] text-[var(--text)] line-clamp-2">
+              <h1 className="font-editorial font-normal text-[44px] sm:text-[60px] lg:text-[72px] leading-[0.98] text-[var(--text)] line-clamp-2">
                 {active.title}
               </h1>
 
-              <div className="animate-rise stagger-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14.5px] text-[var(--text-2)]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14.5px] text-[var(--text-2)]">
                 {Number(active.rating || 0) > 0 && (
                   <span
                     className="font-semibold accent-transition"
@@ -221,13 +221,13 @@ export default function HeroSpotlight({ items = [] }) {
                 )}
               </div>
 
-              <p className="animate-rise stagger-4 text-[15px] sm:text-[16px] leading-[1.65] text-[var(--text-2)] max-w-xl line-clamp-2">
+              <p className="text-[15px] sm:text-[16px] leading-[1.65] text-[var(--text-2)] max-w-xl line-clamp-2">
                 {active.overview ||
                   "Open this title for synopsis, cast, seasons, and live health-probed servers."}
               </p>
 
-              <div className="animate-rise stagger-5 flex flex-wrap items-center gap-3 pt-2">
-                <Link href={href} className="btn-primary">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link href={href} prefetch={false} className="btn-primary">
                   Watch now
                 </Link>
                 <button type="button" onClick={handleBookmark} className="btn-secondary">

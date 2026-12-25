@@ -38,6 +38,7 @@ export default function Pagination({ basePath, params = {}, currentPage = 1, tot
       {current > 1 ? (
         <Link
           href={buildPageUrl(basePath, params, current - 1)}
+          prefetch={false}
           className="h-10 px-4 rounded-full border border-[var(--line)] text-[14px] font-semibold text-[var(--text-2)] hover:border-white/45 hover:text-[var(--text)] flex items-center transition"
         >
           ← Previous
@@ -65,6 +66,7 @@ export default function Pagination({ basePath, params = {}, currentPage = 1, tot
           <Link
             key={p}
             href={buildPageUrl(basePath, params, p)}
+            prefetch={false}
             className="h-10 min-w-[40px] px-3 rounded-full border border-[var(--line)] text-[14px] font-semibold text-[var(--text-2)] hover:border-white/45 hover:text-[var(--text)] flex items-center justify-center transition"
           >
             {p}
@@ -75,6 +77,7 @@ export default function Pagination({ basePath, params = {}, currentPage = 1, tot
       {current < total ? (
         <Link
           href={buildPageUrl(basePath, params, current + 1)}
+          prefetch={false}
           className="h-10 px-4 rounded-full border border-[var(--line)] text-[14px] font-semibold text-[var(--text-2)] hover:border-white/45 hover:text-[var(--text)] flex items-center transition"
         >
           Next →
