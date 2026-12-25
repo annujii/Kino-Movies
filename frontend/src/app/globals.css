@@ -1,0 +1,562 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #FFC46B;
+}
+
+:root {
+  --bg: #07090D;
+  --text: #EEF0F2;
+  --text-2: #D5D8DE;
+  --muted: #AEB4BF;
+  --line: #222833;
+  --accent: #FFC46B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg);
+}
+
+body {
+  position: relative;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 400;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed GPU-composited colorful aurora wash (zero scroll repaint!) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(58% 44% at 10% 4%, rgba(255, 196, 107, 0.16), transparent 62%),
+    radial-gradient(48% 42% at 92% 6%, rgba(182, 166, 255, 0.15), transparent 60%),
+    radial-gradient(44% 38% at 86% 62%, rgba(122, 215, 255, 0.11), transparent 62%),
+    radial-gradient(52% 40% at 18% 88%, rgba(142, 240, 184, 0.11), transparent 62%),
+    radial-gradient(48% 36% at 62% 96%, rgba(255, 138, 122, 0.12), transparent 64%);
+  transform: translateZ(0);
+}
+
+/* Instrument Serif strictly weight 400 — never fake bold */
+h1,
+h2,
+h3,
+.font-editorial,
+.editorial-heading {
+  font-family: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.hero-title {
+  font-family: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(56px, 8vw, 112px);
+  line-height: 0.95;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.section-heading {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(32px, 4vw, 40px);
+  line-height: 1.1;
+  color: var(--text);
+  padding-bottom: 6px;
+}
+
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent), #FF8A7A, #B6A6FF, #7AD7FF, #8EF0B8);
+  transform: scaleX(0.38);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+section:hover > * .section-heading::after,
+.section-heading:hover::after {
+  transform: scaleX(1);
+}
+
+/* Subtle animated colorful gradient flow for accent bars */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Ultra-lightweight GPU transform sheen for the navbar bottom colorful bar */
+@keyframes sheenSlide {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(420%, 0, 0);
+  }
+}
+
+.accent-sheen {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  animation: sheenSlide 4.6s ease-in-out infinite;
+}
+
+.accent-flow {
+  background: linear-gradient(90deg, var(--accent), #FF8A7A, #B6A6FF, #7AD7FF, #8EF0B8);
+}
+
+.card-title {
+  font-family: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1.18;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .card-title {
+    font-size: 22px;
+    line-height: 1.15;
+  }
+}
+
+/* Subtle section rule using --line */
+.hairline-b {
+  border-bottom: 1px solid var(--line);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--line);
+}
+
+/* Shared container for interior & editorial sections */
+.page-shell {
+  width: 100%;
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Smooth accent transition utilities */
+.accent-transition {
+  transition: color 0.6s ease, border-color 0.6s ease, background-color 0.6s ease;
+}
+
+/* Floating glass pill navbar surface */
+.nav-pill {
+  background: rgba(11, 15, 23, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.glass-panel {
+  background: rgba(11, 15, 23, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Subtle ambient light & hero cinematic keyframes */
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-fill {
+  transform-origin: left center;
+  animation: heroProgress 5.5s linear forwards;
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 6.5s ease-out forwards;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: riseIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 110ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 250ms; }
+.stagger-5 { animation-delay: 320ms; }
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.drawer-enter {
+  animation: drawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal section wrapper — smooth compositor-only entrance (no content-visibility hit-test bugs) */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+}
+
+.dot-pulse {
+  animation: gentlePulse 2.2s ease-in-out infinite;
+}
+
+/* Primary & Secondary pill buttons with subtle light sheen & tactile press */
+.btn-primary,
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(120deg, var(--accent), #FFDFA8);
+  color: #07090D;
+  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid var(--accent);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.btn-primary::before,
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.42) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::before,
+.btn-glow:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-primary:hover,
+.btn-glow:hover {
+  transform: translateY(-2px);
+  opacity: 0.96;
+  box-shadow: 0 10px 26px -8px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.btn-primary:active,
+.btn-glow:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--text);
+  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid rgba(238, 240, 242, 0.32);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Shared poster card — 2:3 ratio, 14px radius, lift 8px on hover, inner zoom + glass sheen */
+.poster-card,
+.media-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-card:hover,
+.media-card:hover {
+  transform: translate3d(0, -6px, 0);
+}
+
+.poster-shell {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #11151d;
+  border: 1px solid transparent;
+  transition: border-color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .poster-shell {
+    border-radius: 14px;
+    border-width: 1.5px;
+  }
+}
+
+.poster-shell img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-card:hover .poster-shell img,
+.media-card:hover .poster-shell img {
+  transform: scale(1.055);
+}
+
+.poster-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.14) 48%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.poster-card:hover .poster-shell::after,
+.media-card:hover .poster-shell::after {
+  transform: translateX(130%);
+}
+
+.poster-card[data-selected="true"] .poster-shell,
+.media-card[data-selected="true"] .poster-shell {
+  border-color: var(--accent);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.poster-card:hover .poster-shell,
+.media-card:hover .poster-shell {
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--accent) 52%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* Visible accessible keyboard focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+/* Flat loading skeleton (no harsh color glow) */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease both;
+}
+
+/* Respect reduced motion preferences everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .poster-card:hover,
+  .media-card:hover,
+  .poster-card:hover .poster-shell img,
+  .media-card:hover .poster-shell img,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-glow:hover {
+    transform: none;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-ken-burns,
+  .animate-rise,
+  .drawer-enter,
+  .dot-pulse,
+  .accent-flow,
+  .accent-sheen {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: streamhub-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --no-server-header
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # Paste your TMDB v4 Read Access Token in Render Dashboard (recommended)
+      - key: TMDB_READ_ACCESS_TOKEN
+        sync: false
+      # Optional fallback if not using TMDB_READ_ACCESS_TOKEN
+      - key: TMDB_API_KEY
+        sync: false
+      # Render auto-generates a strong random ADMIN_TOKEN for POST admin endpoints
+      - key: ADMIN_TOKEN
+        generateValue: true
+      # Set this to your deployed Cloudflare Workers domain (comma-separated if multiple)
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Security & API-safe auto-sync defaults
+      - key: DOCS_ENABLED
+        value: "false"
+      - key: AUTO_SYNC_ENABLED
+        value: "true"
+      - key: AUTO_SYNC_INTERVAL
+        value: "1800"
+      - key: PROVIDER_PROBE_INTERVAL
+        value: "1200"
+      - key: CACHE_TTL
+        value: "900"
+      - key: STALE_TTL
+        value: "86400"
+      - key: MAX_CACHE_SIZE
+        value: "1500"
+      - key: RATE_LIMIT_PER_MIN
+        value: "180"
+      - key: MANUAL_SYNC_COOLDOWN
+        value: "120"
+      - key: PROVIDER_PROBE_COOLDOWN
+        value: "60"

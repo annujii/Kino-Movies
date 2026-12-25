@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Builds
+.next/
+out/
+dist/
+
+# Environment & Runtime State
+.env
+.env.*
+*.env
+!.env.example
+backend/sync_state.json
+backend/provider_health.json
+backend/anime_provider_health.json
+backend/lang_index.json
+
+# OS
+.DS_Store
