@@ -68,7 +68,7 @@ export default function WatchPlayer({
   const [isStarted, setIsStarted] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [sandboxOn, setSandboxOn] = useState(false);
+  const [sandboxOn, setSandboxOn] = useState(true);
   const [theaterMode, setTheaterMode] = useState(false);
   const [lightsOff, setLightsOff] = useState(false);
   const [probing, setProbing] = useState(false);

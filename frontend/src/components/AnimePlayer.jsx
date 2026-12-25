@@ -45,7 +45,7 @@ export default function AnimePlayer({
   const [reloadKey, setReloadKey] = useState(0);
   const [lightsOff, setLightsOff] = useState(false);
   const [theaterMode, setTheaterMode] = useState(false);
-  const [sandboxOn, setSandboxOn] = useState(false);
+  const [sandboxOn, setSandboxOn] = useState(true);
   const [probing, setProbing] = useState(false);
   const [showOffline, setShowOffline] = useState(false);
   const [epSearch, setEpSearch] = useState("");
