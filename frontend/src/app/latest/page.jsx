@@ -4,7 +4,7 @@ import LiveSyncBadge from "@/components/LiveSyncBadge";
 import Pagination from "@/components/Pagination";
 import { fetchLatest, fetchSyncStatus } from "@/lib/api";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Latest Hindi & English OTT Releases This Week (2026)",

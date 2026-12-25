@@ -8,10 +8,8 @@ async function safeFetchJson(path, { timeoutMs = DEFAULT_TIMEOUT_MS, revalidate 
   const url = `${API_BASE}${path}`;
 
   try {
-    const options =
-      revalidate > 0
-        ? { next: { revalidate }, signal: controller.signal }
-        : { cache: "no-store", signal: controller.signal };
+    // Caching is handled cleanly by FastAPI (15-30m RAM + 24h stale) and CDN Cache-Control headers
+    const options = { cache: "no-store", signal: controller.signal };
 
     const res = await fetch(url, options);
     if (!res.ok) {

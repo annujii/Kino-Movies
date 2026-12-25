@@ -3,7 +3,7 @@ import AnimeCard from "@/components/AnimeCard";
 import Pagination from "@/components/Pagination";
 import { API_BASE } from "@/lib/constants";
 
-export const revalidate = 120;
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Anime Watch Order Guide — Complete Seasons, Movies & Sub/Dub Tracker",
