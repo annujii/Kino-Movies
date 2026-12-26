@@ -1045,6 +1045,8 @@ async def traffic_guard_and_cache_headers(request: Request, call_next):
                 )
 
     response = await call_next(request)
+    response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+    response.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "no-referrer")
@@ -1568,7 +1570,16 @@ async def providers_probe(request: Request):
 
 
 @app.get("/api/health")
-def health():
+def health(request: Request):
+    # Public callers get minimal health only; full diagnostics require ADMIN_TOKEN
+    is_admin = False
+    if ADMIN_TOKEN:
+        auth_header = request.headers.get("authorization", "").strip()
+        tok = auth_header[7:].strip() if auth_header.lower().startswith("bearer ") else request.headers.get("x-admin-token", "").strip()
+        is_admin = bool(tok) and hmac.compare_digest(tok.encode("utf-8"), ADMIN_TOKEN.encode("utf-8"))
+    if not is_admin:
+        return {"status": "ok"}
+
     releases = load_hindi_releases()
     auth_mode = "bearer_token" if TMDB_READ_ACCESS_TOKEN else ("api_key" if TMDB_API_KEY else "missing")
     return {
