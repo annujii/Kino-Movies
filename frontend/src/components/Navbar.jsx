@@ -197,7 +197,7 @@ export default function Navbar() {
                       Languages
                     </div>
                     <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                      {LANGUAGES.slice(0, 8).map((lang) => (
+                      {LANGUAGES.map((lang) => (
                         <Link
                           key={lang.slug}
                           href={`/language/${lang.slug}`}
@@ -366,7 +366,7 @@ export default function Navbar() {
                 <div className="space-y-2.5 pt-3 border-t border-white/14">
                   <div className="text-[13px] font-semibold text-[#8EF0B8]">Languages</div>
                   <div className="flex flex-wrap gap-2">
-                    {LANGUAGES.slice(0, 8).map((l) => (
+                    {LANGUAGES.map((l) => (
                       <Link
                         key={l.slug}
                         href={`/language/${l.slug}`}

@@ -407,6 +407,14 @@ LANG_MAP = {
     "bengali": "bn",
     "punjabi": "pa",
     "marathi": "mr",
+    "gujarati": "gu",
+    "urdu": "ur",
+    "bhojpuri": "bho",
+}
+
+LANG_GROUP_MAP = {
+    "south": "ta|te|ml|kn",
+    "regional": "bn|pa|mr|gu|ur",
 }
 
 LANG_NAMES = {v: k.title() for k, v in LANG_MAP.items()}
@@ -1681,6 +1689,9 @@ async def home_bundle():
             hindi_all,
             hindi_series,
             hindi_movies,
+            south_indian_data,
+            kdrama_data,
+            regional_data,
             latest_data,
             series_data,
             scifi_data,
@@ -1690,7 +1701,6 @@ async def home_bundle():
             thriller_data,
             horror_data,
             drama_data,
-            korean_data,
             romance_data,
             fantasy_data,
             top_rated_data,
@@ -1700,6 +1710,9 @@ async def home_bundle():
             _safe(catalog(category="trending", media_type="all", q=None, language="hindi", genre=None, year=None, sort_by=None, page=1), empty),
             _safe(catalog(category="trending", media_type="tv", q=None, language="hindi", genre=None, year=None, sort_by=None, page=1), empty),
             _safe(catalog(category="trending", media_type="movie", q=None, language="hindi", genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language="south", genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="tv", q=None, language="korean", genre=None, year=None, sort_by=None, page=1), empty),
+            _safe(catalog(category="trending", media_type="all", q=None, language="regional", genre=None, year=None, sort_by=None, page=1), empty),
             _safe(latest(media_type="all", language=None, page=1), empty),
             _safe(catalog(category="trending", media_type="tv", q=None, language=None, genre=None, year=None, sort_by=None, page=1), empty),
             _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="science-fiction", year=None, sort_by=None, page=1), empty),
@@ -1709,7 +1722,6 @@ async def home_bundle():
             _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="thriller", year=None, sort_by=None, page=1), empty),
             _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="horror", year=None, sort_by=None, page=1), empty),
             _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="drama", year=None, sort_by=None, page=1), empty),
-            _safe(catalog(category="trending", media_type="all", q=None, language="korean", genre=None, year=None, sort_by=None, page=1), empty),
             _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="romance", year=None, sort_by=None, page=1), empty),
             _safe(catalog(category="trending", media_type="all", q=None, language=None, genre="fantasy", year=None, sort_by=None, page=1), empty),
             _safe(catalog(category="top_rated", media_type="all", q=None, language=None, genre=None, year=None, sort_by=None, page=1), empty),
@@ -1721,6 +1733,9 @@ async def home_bundle():
             "hindi_all": _slim_items(hindi_all.get("items"), 12),
             "hindi_series": _slim_items(hindi_series.get("items"), 12),
             "hindi_movies": _slim_items(hindi_movies.get("items"), 12),
+            "south_indian": _slim_items(south_indian_data.get("items"), 12),
+            "kdramas": _slim_items(kdrama_data.get("items"), 12),
+            "regional_hits": _slim_items(regional_data.get("items"), 12),
             "latest": _slim_items(latest_data.get("items"), 12),
             "series": _slim_items(series_data.get("items"), 12),
             "scifi": _slim_items(scifi_data.get("items"), 12),
@@ -1730,7 +1745,7 @@ async def home_bundle():
             "thriller": _slim_items(thriller_data.get("items"), 12),
             "horror": _slim_items(horror_data.get("items"), 12),
             "drama": _slim_items(drama_data.get("items"), 12),
-            "korean": _slim_items(korean_data.get("items"), 12),
+            "korean": _slim_items(kdrama_data.get("items"), 12),
             "romance": _slim_items(romance_data.get("items"), 12),
             "fantasy": _slim_items(fantasy_data.get("items"), 12),
             "top_rated": _slim_items(top_rated_data.get("items"), 12),
@@ -1894,7 +1909,16 @@ async def catalog(
         genre_by_id = {}
 
     lang_clean = (language or "").strip().lower()
-    lang_code = LANG_MAP.get(lang_clean, lang_clean) if lang_clean and lang_clean != "all" else None
+    lang_code = None
+    keyword_query = None
+    if lang_clean and lang_clean != "all":
+        if lang_clean in LANG_GROUP_MAP:
+            lang_code = LANG_GROUP_MAP[lang_clean]
+        elif lang_clean == "bhojpuri":
+            # TMDB lacks an ISO 639-1 discover code for Bhojpuri — resolve via keyword/search
+            keyword_query = "bhojpuri"
+        else:
+            lang_code = LANG_MAP.get(lang_clean, lang_clean)
 
     movie_genre_id, tv_genre_id, genre_target_name = _resolve_genre_ids(genre_data, genre)
 
@@ -1903,10 +1927,52 @@ async def catalog(
     if type_clean not in ("all", "movie", "tv"):
         type_clean = "all"
 
-    has_filters = bool(lang_code or movie_genre_id or tv_genre_id or year_clean or sort_by)
+    has_filters = bool(lang_code or keyword_query or movie_genre_id or tv_genre_id or year_clean or sort_by)
 
     total_pages_override: Optional[int] = None
     total_results_override: Optional[int] = None
+
+    # Special handling for Bhojpuri when no explicit search query was entered
+    if keyword_query and not (q and q.strip()):
+        kw_id = None
+        try:
+            kw_res = await tmdb_get("/search/keyword", {"query": keyword_query}, ttl=86400)
+            for kw in kw_res.get("results") or []:
+                if keyword_query in str(kw.get("name") or "").lower():
+                    kw_id = kw.get("id")
+                    break
+        except HTTPException:
+            kw_id = None
+        if kw_id:
+            p_kw: dict = {
+                "page": page,
+                "with_keywords": str(kw_id),
+                "sort_by": sort_by if sort_by in ALLOWED_SORT_MOVIE else "popularity.desc",
+                "include_adult": "false",
+            }
+            if movie_genre_id:
+                p_kw["with_genres"] = movie_genre_id
+            if year_clean:
+                p_kw["primary_release_year"] = year_clean
+            data = await tmdb_get("/discover/movie", p_kw)
+            items = [
+                normalize_media(x, "movie", releases, genre_by_id)
+                for x in data.get("results", [])
+                if x.get("poster_path")
+            ]
+            if not items and page == 1:
+                q = "Bhojpuri"
+                lang_code = None
+            else:
+                return {
+                    "items": items[:20],
+                    "page": page,
+                    "total_pages": min(int(data.get("total_pages") or 1), 500),
+                    "total_results": int(data.get("total_results") or len(items)),
+                }
+        else:
+            q = "Bhojpuri"
+            lang_code = None
 
     if q and q.strip():
         data = await tmdb_get("/search/multi", {"query": q.strip(), "page": page, "include_adult": "false"})

@@ -28,6 +28,9 @@ export default async function HomePage({ searchParams }) {
   let hindiAllData = null;
   let hindiSeriesData = null;
   let hindiMoviesData = null;
+  let southIndianData = null;
+  let kdramasData = null;
+  let regionalData = null;
   let latestData = null;
   let syncStatus = null;
   let seriesData = null;
@@ -38,14 +41,13 @@ export default async function HomePage({ searchParams }) {
   let thrillerData = null;
   let horrorData = null;
   let dramaData = null;
-  let koreanData = null;
   let romanceData = null;
   let fantasyData = null;
   let topRatedData = null;
   let animeItems = [];
 
   if (isHome) {
-    // 1 single fast request instead of 19 parallel cross-origin requests!
+    // 1 single fast request instead of 20+ parallel cross-origin requests!
     const { data: bundle, error } = await fetchHome();
     if (bundle && Array.isArray(bundle.trending)) {
       data = {
@@ -58,6 +60,9 @@ export default async function HomePage({ searchParams }) {
       hindiAllData = { items: bundle.hindi_all || [] };
       hindiSeriesData = { items: bundle.hindi_series || [] };
       hindiMoviesData = { items: bundle.hindi_movies || [] };
+      southIndianData = { items: bundle.south_indian || [] };
+      kdramasData = { items: bundle.kdramas || bundle.korean || [] };
+      regionalData = { items: bundle.regional_hits || [] };
       latestData = { items: bundle.latest || [] };
       syncStatus = bundle.sync_status || null;
       seriesData = { items: bundle.series || [] };
@@ -68,7 +73,6 @@ export default async function HomePage({ searchParams }) {
       thrillerData = { items: bundle.thriller || [] };
       horrorData = { items: bundle.horror || [] };
       dramaData = { items: bundle.drama || [] };
-      koreanData = { items: bundle.korean || [] };
       romanceData = { items: bundle.romance || [] };
       fantasyData = { items: bundle.fantasy || [] };
       topRatedData = { items: bundle.top_rated || [] };
@@ -132,6 +136,48 @@ export default async function HomePage({ searchParams }) {
             preferredLang="hindi"
             linkLabel="More Hindi movies →"
           />
+
+          <RevealOnScroll>
+            <CatalogShelf
+              title="South Indian hits"
+              subtitle="Tamil, Telugu, Malayalam aur Kannada blockbusters & series."
+              items={southIndianData?.items}
+              href="/language/south"
+              linkLabel="Sab South dekhein →"
+            />
+          </RevealOnScroll>
+
+          <RevealOnScroll>
+            <CatalogShelf
+              title="K-Dramas"
+              subtitle="Trending Korean series, thrillers aur binge-worthy romances."
+              items={kdramasData?.items}
+              href="/language/korean?type=tv"
+              preferredLang="korean"
+              linkLabel="Sab K-Dramas →"
+            />
+          </RevealOnScroll>
+
+          <RevealOnScroll>
+            <CatalogShelf
+              title="Trending anime"
+              subtitle="Sub & Dub anime — saare seasons aur movies ke saath."
+              items={animeItems}
+              href="/anime"
+              kind="anime"
+              linkLabel="Sab anime dekhein →"
+            />
+          </RevealOnScroll>
+
+          <RevealOnScroll>
+            <CatalogShelf
+              title="Regional cinema"
+              subtitle="Bengali, Punjabi, Marathi, Gujarati, Bhojpuri aur Urdu hits."
+              items={regionalData?.items}
+              href="/language/regional"
+              linkLabel="Sab regional dekhein →"
+            />
+          </RevealOnScroll>
         </>
       )}
 
@@ -246,16 +292,6 @@ export default async function HomePage({ searchParams }) {
 
           <RevealOnScroll>
             <CatalogShelf
-              title="Korean hits"
-              subtitle="Trending K-movies aur K-dramas."
-              items={koreanData?.items}
-              href="/language/korean"
-              preferredLang="korean"
-            />
-          </RevealOnScroll>
-
-          <RevealOnScroll>
-            <CatalogShelf
               title="Romance"
               subtitle="Chemistry, pyaar aur feel-good stories."
               items={romanceData?.items}
@@ -269,16 +305,6 @@ export default async function HomePage({ searchParams }) {
               subtitle="Epic quests, mythology aur grand worlds."
               items={fantasyData?.items}
               href="/genre/fantasy"
-            />
-          </RevealOnScroll>
-
-          <RevealOnScroll>
-            <CatalogShelf
-              title="Trending anime"
-              subtitle="Sub & Dub anime — saare seasons aur movies ke saath."
-              items={animeItems}
-              href="/anime"
-              kind="anime"
             />
           </RevealOnScroll>
 

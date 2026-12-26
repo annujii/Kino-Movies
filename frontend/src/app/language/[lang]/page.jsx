@@ -45,6 +45,48 @@ export async function generateMetadata({ params }) {
         "Explore popular Telugu and South Indian action, thriller, and drama movies with ratings and multi-part collections.",
       keywords: ["south indian hindi dubbed movies 2026", "telugu movies list 2026"],
     },
+    south: {
+      title: "South Indian Hits — Tamil, Telugu, Malayalam & Kannada (2026)",
+      description:
+        "Explore top South Indian movies and web series across Tamil, Telugu, Malayalam, and Kannada on KINOMOVIES.",
+      keywords: ["south indian movies list 2026", "tamil telugu malayalam kannada hits"],
+    },
+    regional: {
+      title: "Regional Indian Cinema — Bengali, Punjabi, Marathi, Gujarati & Urdu",
+      description:
+        "Discover top regional movies and web series in Bengali, Punjabi, Marathi, Gujarati, Bhojpuri, and Urdu on KINOMOVIES.",
+      keywords: ["bengali punjabi marathi gujarati movies 2026", "regional indian cinema"],
+    },
+    bengali: {
+      title: "Bengali Movies & Web Series List (2026) — Complete Catalog",
+      description: "Browse trending Bengali films and web series with ratings and guides on KINOMOVIES.",
+      keywords: ["bengali movies list 2026", "bengali web series"],
+    },
+    punjabi: {
+      title: "Punjabi Movies & Comedy Hits List (2026) — Complete Catalog",
+      description: "Browse latest Punjabi movies, comedies, and dramas on KINOMOVIES.",
+      keywords: ["punjabi movies list 2026", "new punjabi movies"],
+    },
+    marathi: {
+      title: "Marathi Movies & Series List (2026) — Complete Catalog",
+      description: "Discover popular Marathi cinema and shows with ratings on KINOMOVIES.",
+      keywords: ["marathi movies list 2026", "marathi cinema"],
+    },
+    gujarati: {
+      title: "Gujarati Movies & Series List (2026) — Complete Catalog",
+      description: "Discover trending Gujarati movies and series on KINOMOVIES.",
+      keywords: ["gujarati movies list 2026", "new gujarati movies"],
+    },
+    bhojpuri: {
+      title: "Bhojpuri Movies List (2026) — Complete Catalog",
+      description: "Browse Bhojpuri action, drama, and comedy movies on KINOMOVIES.",
+      keywords: ["bhojpuri movies list 2026", "new bhojpuri movie"],
+    },
+    urdu: {
+      title: "Urdu Dramas & Movies List (2026) — Complete Catalog",
+      description: "Explore acclaimed Urdu dramas and movies with complete episode tracking on KINOMOVIES.",
+      keywords: ["urdu dramas list 2026", "best urdu movies"],
+    },
   };
 
   const entry = customMeta[slug] || {
