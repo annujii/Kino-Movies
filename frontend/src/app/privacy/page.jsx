@@ -56,8 +56,8 @@ export default function PrivacyPage() {
           </h2>
           <p>
             KINOMOVIES does not host video files. When you click <em>Play now</em>, third-party
-            streaming embed providers load inside a sandboxed player frame with{" "}
-            <strong>Shield on</strong> by default to block popup tabs and redirect ads. Those
+            streaming embed providers load inside a player frame with an optional{" "}
+            <strong>Shield</strong> toggle to block popup tabs and redirect ads whenever needed. Those
             external players have their own privacy policies and cookies.
           </p>
         </section>

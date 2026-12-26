@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { API_BASE } from "@/lib/constants";
 import { useUi } from "./UiProvider";
 
@@ -45,7 +45,19 @@ export default function AnimePlayer({
   const [reloadKey, setReloadKey] = useState(0);
   const [lightsOff, setLightsOff] = useState(false);
   const [theaterMode, setTheaterMode] = useState(false);
-  const [sandboxOn, setSandboxOn] = useState(true);
+  const [sandboxOn, setSandboxOn] = useState(false);
+  const playerStageRef = useRef(null);
+
+  function handleFullscreen() {
+    const el = playerStageRef.current;
+    if (!el) return;
+    const active = document.fullscreenElement || document.webkitFullscreenElement;
+    if (active) {
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+    } else {
+      (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el)?.catch?.(() => {});
+    }
+  }
   const [probing, setProbing] = useState(false);
   const [showOffline, setShowOffline] = useState(false);
   const [epSearch, setEpSearch] = useState("");
@@ -185,7 +197,10 @@ export default function AnimePlayer({
   }
 
   const sandboxProps = sandboxOn
-    ? { sandbox: "allow-scripts allow-same-origin allow-forms allow-presentation" }
+    ? {
+        sandbox:
+          "allow-scripts allow-same-origin allow-forms allow-presentation allow-orientation-lock allow-pointer-lock",
+      }
     : {};
 
   const watchedCount = watched.filter((n) => n <= normalizedEpisodes.length).length;
@@ -218,6 +233,7 @@ export default function AnimePlayer({
         <div className="min-w-0 space-y-4">
           {/* Zero Auto-Play Stage */}
           <div
+            ref={playerStageRef}
             className={`relative w-full overflow-hidden rounded-[14px] border border-[var(--line)] bg-[#0c0f15] ${
               theaterMode
                 ? "aspect-[21/9] max-h-[76vh]"
@@ -285,9 +301,9 @@ export default function AnimePlayer({
                   src={activeServer.url}
                   title={`${anime.title} EP ${currentEpisode}`}
                   className="w-full h-full border-0"
-                  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                  allow="autoplay; fullscreen *; picture-in-picture; encrypted-media; accelerometer; gyroscope; screen-wake-lock"
                   allowFullScreen
-                  referrerPolicy="origin"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   onLoad={() => setLoading(false)}
                   {...sandboxProps}
                 />
@@ -359,6 +375,16 @@ export default function AnimePlayer({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {isStarted && (
+                <button
+                  type="button"
+                  onClick={handleFullscreen}
+                  title="Force fullscreen player"
+                  className="px-3.5 py-1.5 rounded-full border border-[var(--line)] text-[13px] text-[var(--text-2)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                >
+                  Fullscreen
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setSandboxOn((v) => !v)}
