@@ -63,7 +63,7 @@ export default function PrivacyControls() {
           <div>
             <div className="text-[15px] font-semibold text-[var(--text)]">Essential cookies</div>
             <div className="text-[13.5px] text-[var(--muted)]">
-              Saves your consent decision (`kino_consent`). Required for settings to stick.
+              Saves your consent decision (<code className="text-[var(--accent)]">kino_consent</code>). Required for settings to stick.
             </div>
           </div>
           <span className="text-[13px] font-semibold text-[#8EF0B8] shrink-0">Always active</span>
@@ -72,7 +72,7 @@ export default function PrivacyControls() {
         <label className="py-4 flex items-center justify-between gap-4 cursor-pointer">
           <div>
             <div className="text-[15px] font-semibold text-[var(--text)]">
-              Interest &amp; personalization (`kino_prefs`)
+              Interest &amp; personalization (<code className="text-[var(--accent)]">kino_prefs</code>)
             </div>
             <div className="text-[13.5px] text-[var(--muted)]">
               Remembers top genres &amp; preferred languages locally so Home can show{" "}
