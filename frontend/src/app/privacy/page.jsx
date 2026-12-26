@@ -36,6 +36,11 @@ export default function PrivacyPage() {
               consent) — stores only your top genres, preferred languages, and format preference
               (Movie / Series / Anime) so the home page can display <em>Picked for you</em>.
             </li>
+            <li>
+              <strong>Cloudflare Web Analytics</strong> (optional, only after your consent) —
+              cookie-free, aggregated page view and performance metrics without tracking individual
+              users.
+            </li>
           </ul>
         </section>
 

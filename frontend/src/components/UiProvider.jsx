@@ -257,15 +257,15 @@ export default function UiProvider({ children }) {
 
       <CookieBanner />
 
-      {/* Quiet toast stack */}
+      {/* Quiet toast stack — positioned below navbar so it never overlaps CookieBanner */}
       <div
-        className="fixed bottom-6 right-6 z-[130] flex flex-col gap-2 pointer-events-none"
+        className="fixed top-[84px] inset-x-4 sm:left-auto sm:right-6 sm:max-w-sm z-[130] flex flex-col items-center sm:items-end gap-2 pointer-events-none"
         aria-live="polite"
       >
         {toasts.map((t) => (
           <div
             key={t.id}
-            className="px-4 py-2.5 rounded-full text-sm font-semibold border border-white/15 bg-[rgba(7,9,13,0.9)] backdrop-blur-md text-[var(--text)] animate-fade-in"
+            className="px-4 py-2.5 rounded-full text-sm font-semibold border border-white/15 bg-[rgba(7,9,13,0.92)] backdrop-blur-md text-[var(--text)] shadow-xl animate-fade-in"
             style={t.type === "success" ? { borderColor: "var(--accent)" } : undefined}
           >
             {t.message}

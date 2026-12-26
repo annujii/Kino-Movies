@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import UiProvider from "@/components/UiProvider";
+import CloudflareAnalytics from "@/components/CloudflareAnalytics";
 import { SITE_URL } from "@/lib/constants";
 import { buildWebsiteSchema, safeJsonLd } from "@/lib/schema";
 
@@ -82,6 +83,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   const websiteSchema = buildWebsiteSchema();
+  const cfAnalyticsToken = process.env.CF_WEB_ANALYTICS_TOKEN || "";
 
   return (
     <html lang="en-IN" className={`dark ${fontSerif.variable} ${fontSans.variable}`}>
@@ -93,6 +95,7 @@ export default function RootLayout({ children }) {
           </main>
           <Footer />
         </UiProvider>
+        <CloudflareAnalytics token={cfAnalyticsToken} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema) }}

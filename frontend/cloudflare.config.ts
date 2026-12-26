@@ -24,6 +24,9 @@ export default defineConfig({
       ...(process.env.NEXT_PUBLIC_SITE_URL
         ? { NEXT_PUBLIC_SITE_URL: bindings.text(process.env.NEXT_PUBLIC_SITE_URL) }
         : {}),
+      CF_WEB_ANALYTICS_TOKEN: bindings.text(
+        process.env.CF_WEB_ANALYTICS_TOKEN || "67bb764614844032b1d24d7bf3bc4cf0"
+      ),
     },
   }),
 });
