@@ -56,23 +56,25 @@ export default function Footer() {
             <Link
               href="/"
               prefetch={false}
-              className="kino-brand inline-flex items-center gap-2.5"
+              className="kino-logo group inline-flex items-center gap-2.5 select-none"
               aria-label="KINOMOVIES Home"
             >
-              <span aria-hidden="true" className="relative w-6 h-6 rounded-full flex items-center justify-center shrink-0">
-                <span className="kino-orb-ring absolute inset-0 rounded-full" />
-                <span className="relative w-2 h-2 rounded-full bg-[#07090D]" />
+              <span className="kino-emblem relative w-9 h-9 rounded-[10px] p-[1.5px] shrink-0 overflow-hidden">
+                <span aria-hidden="true" className="kino-emblem-spin" />
+                <span className="relative z-10 w-full h-full rounded-[8.5px] bg-[#090C12] flex items-center justify-center">
+                  <svg className="kino-play-svg w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 4v16" stroke="#FFC46B" strokeWidth="2.8" strokeLinecap="round" />
+                    <path d="M10.5 4.8L20.5 12L10.5 19.2V4.8Z" fill="#FF5E7E" />
+                  </svg>
+                </span>
               </span>
-              <span className="kino-wordmark font-serif font-normal text-[30px] leading-none tracking-[0.04em] inline-flex items-baseline">
-                {"KINOMOVIES".split("").map((ch, i) => (
-                  <span
-                    key={i}
-                    className={`kino-char ${i < 4 ? "kino-char-accent" : "kino-char-light"}`}
-                    style={{ "--i": i }}
-                  >
-                    {ch}
-                  </span>
-                ))}
+              <span className="relative inline-flex flex-col leading-none">
+                <span className="inline-flex items-center font-sans font-extrabold text-[23px] leading-none tracking-[-0.03em] kino-word-wrap">
+                  <span className="kino-text-kino">KINO</span>
+                  <span className="kino-text-movies">MOVIES</span>
+                  <span aria-hidden="true" className="kino-live-spark ml-1 w-1.5 h-1.5 rounded-full bg-[#FF4D6D] shrink-0" />
+                </span>
+                <span aria-hidden="true" className="kino-laser-bar mt-[3px] h-[2px] w-full rounded-full" />
               </span>
             </Link>
             <p className="text-[14.5px] leading-[1.7] text-[var(--muted)] max-w-sm">

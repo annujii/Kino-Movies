@@ -16,35 +16,45 @@ const NAV_ITEMS = [
   { href: "/catalog", label: "Browse", color: "#FF9EC7" },
 ];
 
-const KINO_LETTERS = "KINOMOVIES".split("");
-
 function BrandLogo() {
   return (
     <Link
       href="/"
       prefetch={false}
-      className="kino-brand group inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap select-none"
+      className="kino-logo group inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap select-none"
       aria-label="KINOMOVIES Home"
     >
-      {/* Spinning cinema aperture ring */}
-      <span aria-hidden="true" className="kino-orb relative w-6 h-6 rounded-full flex items-center justify-center shrink-0">
-        <span className="kino-orb-ring absolute inset-0 rounded-full" />
-        <span className="relative w-2 h-2 rounded-full bg-[#07090D] flex items-center justify-center">
-          <span className="w-1 h-1 rounded-full bg-[#FFC46B] dot-pulse" />
+      {/* Premium Cinema Emblem: Animated Border Squircle + Geometric Play-K */}
+      <span className="kino-emblem relative w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] p-[1.5px] shrink-0 overflow-hidden">
+        <span aria-hidden="true" className="kino-emblem-spin" />
+        <span className="relative z-10 w-full h-full rounded-[8.5px] bg-[#090C12] flex items-center justify-center">
+          <svg
+            className="kino-play-svg w-4 h-4 sm:w-[18px] sm:h-[18px]"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M5 4v16" stroke="#FFC46B" strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M10.5 4.8L20.5 12L10.5 19.2V4.8Z" fill="url(#kinoPlayGrad)" />
+            <defs>
+              <linearGradient id="kinoPlayGrad" x1="10" y1="5" x2="21" y2="19" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#FFE29F" />
+                <stop offset="0.52" stopColor="#FF5E7E" />
+                <stop offset="1" stopColor="#9B7CFF" />
+              </linearGradient>
+            </defs>
+          </svg>
         </span>
       </span>
 
-      {/* Animated staggered letter wordmark with flowing cinema sheen */}
-      <span className="kino-wordmark font-serif font-normal text-[25px] sm:text-[28px] leading-none tracking-[0.04em] inline-flex items-baseline">
-        {KINO_LETTERS.map((ch, i) => (
-          <span
-            key={i}
-            className={`kino-char ${i < 4 ? "kino-char-accent" : "kino-char-light"}`}
-            style={{ "--i": i }}
-          >
-            {ch}
-          </span>
-        ))}
+      {/* Bold Hollywood-Style Kinetic Wordmark */}
+      <span className="relative inline-flex flex-col leading-none">
+        <span className="inline-flex items-center font-sans font-extrabold text-[19px] sm:text-[22px] leading-none tracking-[-0.03em] kino-word-wrap">
+          <span className="kino-text-kino">KINO</span>
+          <span className="kino-text-movies">MOVIES</span>
+          <span aria-hidden="true" className="kino-live-spark ml-1 w-1.5 h-1.5 rounded-full bg-[#FF4D6D] shrink-0" />
+        </span>
+        <span aria-hidden="true" className="kino-laser-bar mt-[3px] h-[2px] w-full rounded-full" />
       </span>
     </Link>
   );
