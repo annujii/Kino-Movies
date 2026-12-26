@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
     title: `${data.title} Watch Order — All Seasons, Movies & Episodes (Sub & Dub)`,
     description:
       data.overview ||
-      `Complete ${data.title} watch order with ${seasonCount} linked seasons/parts, episode list, and Sub & Dub switcher on StreamHub.`,
+      `Complete ${data.title} watch order with ${seasonCount} linked seasons/parts, episode list, and Sub & Dub switcher on KINOMOVIES.`,
     keywords: [
       `${data.title.toLowerCase()} watch order`,
       `${data.title.toLowerCase()} all seasons and movies`,

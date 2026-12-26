@@ -526,6 +526,124 @@ section:hover > * .section-heading::after,
   animation: fadeIn 0.4s ease both;
 }
 
+/* Crazy-cool lightweight GPU-only KINOMOVIES logo animation */
+@keyframes kinoSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kinoWave {
+  0%, 72%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  82% {
+    transform: translate3d(0, -4px, 0) scale(1.08);
+    opacity: 0.96;
+  }
+  91% {
+    transform: translate3d(0, 1px, 0) scale(0.98);
+    opacity: 1;
+  }
+}
+
+@keyframes kinoSheen {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  45% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kinoEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.kino-orb-ring {
+  background: conic-gradient(
+    from 0deg,
+    #FFC46B,
+    #FF8A7A,
+    #B6A6FF,
+    #7AD7FF,
+    #8EF0B8,
+    #FFC46B
+  );
+  animation: kinoSpin 4.2s linear infinite;
+}
+
+.kino-brand:hover .kino-orb-ring {
+  animation-duration: 1.4s;
+}
+
+.kino-wordmark {
+  position: relative;
+  overflow: hidden;
+  padding: 3px 1px;
+}
+
+.kino-wordmark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 196, 107, 0.55),
+    transparent
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: kinoSheen 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.kino-char {
+  display: inline-block;
+  animation:
+    kinoEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 45ms) both,
+    kinoWave 5.2s ease-in-out calc(var(--i) * 90ms + 0.6s) infinite;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.kino-char-accent {
+  background: linear-gradient(135deg, #FFE2A6 0%, #FFC46B 40%, #FF8A7A 75%, #B6A6FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kino-char-light {
+  color: #EEF0F2;
+}
+
+.kino-brand:hover .kino-char {
+  animation: kinoWave 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 35ms) 1 both;
+}
+
+.kino-brand:hover .kino-char-light {
+  color: #8EF0B8;
+}
+
 /* Respect reduced motion preferences everywhere */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -556,7 +674,10 @@ section:hover > * .section-heading::after,
   .drawer-enter,
   .dot-pulse,
   .accent-flow,
-  .accent-sheen {
+  .accent-sheen,
+  .kino-orb-ring,
+  .kino-wordmark::after,
+  .kino-char {
     animation: none !important;
   }
 }

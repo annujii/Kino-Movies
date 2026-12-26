@@ -55,13 +55,29 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-4 space-y-4 pr-0 md:pr-6">
             <Link
               href="/"
-              className="font-serif font-normal text-[36px] leading-none text-[var(--text)] inline-block"
+              prefetch={false}
+              className="kino-brand inline-flex items-center gap-2.5"
+              aria-label="KINOMOVIES Home"
             >
-              StreamHub
+              <span aria-hidden="true" className="relative w-6 h-6 rounded-full flex items-center justify-center shrink-0">
+                <span className="kino-orb-ring absolute inset-0 rounded-full" />
+                <span className="relative w-2 h-2 rounded-full bg-[#07090D]" />
+              </span>
+              <span className="kino-wordmark font-serif font-normal text-[30px] leading-none tracking-[0.04em] inline-flex items-baseline">
+                {"KINOMOVIES".split("").map((ch, i) => (
+                  <span
+                    key={i}
+                    className={`kino-char ${i < 4 ? "kino-char-accent" : "kino-char-light"}`}
+                    style={{ "--i": i }}
+                  >
+                    {ch}
+                  </span>
+                ))}
+              </span>
             </Link>
             <p className="text-[14.5px] leading-[1.7] text-[var(--muted)] max-w-sm">
               Discover movies, web series, and anime by mood, language, and genre — with live
-              health-probed servers and zero auto-play. StreamHub does not host video files.
+              health-probed servers and zero auto-play. KINOMOVIES does not host video files.
             </p>
           </div>
 
@@ -115,7 +131,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] text-[var(--muted)]">
-          <p>© {year} StreamHub. All rights reserved.</p>
+          <p>© {year} KINOMOVIES. All rights reserved.</p>
           <ScrollToTop />
         </div>
       </div>

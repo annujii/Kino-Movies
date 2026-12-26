@@ -8,7 +8,7 @@ export function buildWebsiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "StreamHub",
+    name: "KINOMOVIES",
     url: SITE_URL,
     description:
       "Auto-synced Hindi web series, Bollywood, South Indian, Korean drama, and anime watch-order guide with random movie picker and free browser watchlist.",
@@ -49,7 +49,7 @@ export function buildMediaSchema(data, type) {
     "@type": isMovie ? "Movie" : "TVSeries",
     name: data.title,
     url: `${SITE_URL}/watch/${type}/${data.id}`,
-    description: data.overview || `Watch ${data.title} — seasons, episode guide & cast on StreamHub.`,
+    description: data.overview || `Watch ${data.title} — seasons, episode guide & cast on KINOMOVIES.`,
     image: data.poster_hd || data.poster_url || undefined,
     datePublished: data.release_date || undefined,
     genre: data.genres && data.genres.length > 0 ? data.genres : undefined,
@@ -86,7 +86,7 @@ export function buildAnimeSchema(anime) {
     url: `${SITE_URL}/anime/${anime.id}`,
     description:
       anime.overview ||
-      `${anime.title} watch order, complete seasons, movies, and Sub & Dub episode guide on StreamHub.`,
+      `${anime.title} watch order, complete seasons, movies, and Sub & Dub episode guide on KINOMOVIES.`,
     image: anime.poster_hd || anime.poster_url || undefined,
     genre: anime.genres?.length ? anime.genres : undefined,
     inLanguage: "ja",

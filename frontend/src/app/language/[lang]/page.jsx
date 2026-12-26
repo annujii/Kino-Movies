@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
     hindi: {
       title: "Latest Hindi Web Series & Bollywood Movies List (2026)",
       description:
-        "Discover the latest Hindi web series list 2026, Bollywood blockbusters, and Hindi dubbed releases with complete season & episode guides on StreamHub.",
+        "Discover the latest Hindi web series list 2026, Bollywood blockbusters, and Hindi dubbed releases with complete season & episode guides on KINOMOVIES.",
       keywords: [
         "latest hindi web series list 2026",
         "hindi dubbed movies list 2026",
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
     korean: {
       title: "Best Korean Thriller, Horror & Crime Dramas (Hindi Dubbed Guide)",
       description:
-        "Explore the best Korean thriller dramas, horror K-dramas, suspense movies, and crime series with season & episode tracking on StreamHub.",
+        "Explore the best Korean thriller dramas, horror K-dramas, suspense movies, and crime series with season & episode tracking on KINOMOVIES.",
       keywords: [
         "best korean thriller drama in hindi dubbed",
         "best horror korean drama in hindi",
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
 
   const entry = customMeta[slug] || {
     title: `${label} Movies & Web Series — Complete Catalog`,
-    description: `Browse ${label} movies and web series with filters, episode tracking, and season guides on StreamHub.`,
+    description: `Browse ${label} movies and web series with filters, episode tracking, and season guides on KINOMOVIES.`,
     keywords: [`${slug} movies list 2026`, `${slug} web series guide`],
   };
 

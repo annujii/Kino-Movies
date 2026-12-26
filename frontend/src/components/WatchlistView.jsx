@@ -33,7 +33,7 @@ export default function WatchlistView() {
   function handleExport() {
     try {
       const payload = JSON.stringify({
-        app: "StreamHub",
+        app: "KINOMOVIES",
         exported_at: new Date().toISOString(),
         watchlist,
         history,
@@ -46,7 +46,7 @@ export default function WatchlistView() {
   }
 
   function handleImport() {
-    const raw = window.prompt("Paste your StreamHub backup JSON here:");
+    const raw = window.prompt("Paste your KINOMOVIES backup JSON here:");
     if (!raw) return;
     try {
       const parsed = JSON.parse(raw);

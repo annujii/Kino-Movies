@@ -19,13 +19,13 @@ export async function generateMetadata({ params }) {
   if (!data) {
     return {
       title: "Watch Title",
-      description: "Stream movies and TV series online on StreamHub.",
+      description: "Stream movies and TV series online on KINOMOVIES.",
     };
   }
   const year = data.year ? ` (${data.year})` : "";
   const description =
     data.overview ||
-    `Watch ${data.title}${year} with multi-server streaming on StreamHub.`;
+    `Watch ${data.title}${year} with multi-server streaming on KINOMOVIES.`;
   return {
     title: `Watch ${data.title}${year}${type === "tv" ? " — All Seasons & Episode Guide" : ""}`,
     description,

@@ -6,7 +6,7 @@ import { fetchCatalog } from "@/lib/api";
 export const metadata = {
   title: "Trending Movies & Hindi Web Series This Week (2026)",
   description:
-    "Auto-updated weekly Top 10 chart of trending movies, Hindi web series, Korean dramas, and popular releases on StreamHub.",
+    "Auto-updated weekly Top 10 chart of trending movies, Hindi web series, Korean dramas, and popular releases on KINOMOVIES.",
   keywords: [
     "trending movies and web series this week",
     "top 10 hindi web series 2026",

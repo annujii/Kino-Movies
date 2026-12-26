@@ -488,7 +488,7 @@ export default function SeasonEpisodePicker({
                     {ep.overview ||
                       (isUpcomingEp(ep)
                         ? `Scheduled to air${ep.air_date ? ` on ${ep.air_date}` : ""}.`
-                        : `Watch Season ${viewSeason} Episode ${ep.episode_number} on StreamHub.`)}
+                        : `Watch Season ${viewSeason} Episode ${ep.episode_number} on KINOMOVIES.`)}
                   </p>
                 </div>
               </Link>

@@ -24,8 +24,8 @@ const fontSans = Manrope({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "StreamHub — Hindi Web Series, Movies, Anime Watch Order & Mood Picker",
-    template: "%s | StreamHub",
+    default: "KINOMOVIES — Hindi Web Series, Movies, Anime Watch Order & Mood Picker",
+    template: "%s | KINOMOVIES",
   },
   description:
     "Kya dekhein aaj raat? Discover latest Hindi web series list 2026, Bollywood & South Indian Hindi dubbed movies, best Korean thriller dramas, anime watch order with all seasons & movies, random movie picker, and free browser watchlist without login.",
@@ -49,14 +49,14 @@ export const metadata = {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "StreamHub",
-    title: "StreamHub — Hindi Web Series, Movies, Anime Watch Order & Mood Picker",
+    siteName: "KINOMOVIES",
+    title: "KINOMOVIES — Hindi Web Series, Movies, Anime Watch Order & Mood Picker",
     description:
       "Auto-synced Hindi web series, South Indian Hindi dubbed movies, Korean thriller dramas, anime watch order & random movie picker by mood — free, no login.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "StreamHub — Hindi Web Series, Movies & Anime Guide",
+    title: "KINOMOVIES — Hindi Web Series, Movies & Anime Guide",
     description:
       "Latest Hindi web series, Korean dramas in Hindi, anime watch order & movie roulette picker — no login required.",
   },

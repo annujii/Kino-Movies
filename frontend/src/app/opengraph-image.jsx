@@ -5,7 +5,7 @@ export const size = {
   height: 630,
 };
 export const contentType = "image/png";
-export const alt = "StreamHub — Hindi Web Series, Movies, Anime & Mood Picker";
+export const alt = "KINOMOVIES — Hindi Web Series, Movies, Anime & Mood Picker";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
               background: "#FFC46B",
             }}
           />
-          <span>StreamHub</span>
+          <span>KINOMOVIES</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "960px" }}>

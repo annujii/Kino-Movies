@@ -1,7 +1,7 @@
 export default function manifest() {
   return {
-    name: "StreamHub — Movies, Series & Anime",
-    short_name: "StreamHub",
+    name: "KINOMOVIES — Movies, Series & Anime",
+    short_name: "KINOMOVIES",
     description: "Free movies, web series, and anime catalog with multi-server streaming, Roulette, and Watchlist.",
     start_url: "/",
     display: "standalone",

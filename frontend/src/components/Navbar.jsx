@@ -16,21 +16,36 @@ const NAV_ITEMS = [
   { href: "/catalog", label: "Browse", color: "#FF9EC7" },
 ];
 
+const KINO_LETTERS = "KINOMOVIES".split("");
+
 function BrandLogo() {
   return (
     <Link
       href="/"
-      className="group inline-flex items-center gap-2.5 font-serif font-normal text-[28px] leading-none text-[var(--text)] shrink-0 whitespace-nowrap select-none transition-transform duration-200 hover:scale-[1.02]"
-      aria-label="StreamHub Home"
+      prefetch={false}
+      className="kino-brand group inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap select-none"
+      aria-label="KINOMOVIES Home"
     >
-      <span
-        aria-hidden="true"
-        className="w-2.5 h-2.5 rounded-full dot-pulse shrink-0"
-        style={{
-          background: "linear-gradient(135deg, #FFC46B, #FF8A7A, #B6A6FF, #8EF0B8)",
-        }}
-      />
-      <span>StreamHub</span>
+      {/* Spinning cinema aperture ring */}
+      <span aria-hidden="true" className="kino-orb relative w-6 h-6 rounded-full flex items-center justify-center shrink-0">
+        <span className="kino-orb-ring absolute inset-0 rounded-full" />
+        <span className="relative w-2 h-2 rounded-full bg-[#07090D] flex items-center justify-center">
+          <span className="w-1 h-1 rounded-full bg-[#FFC46B] dot-pulse" />
+        </span>
+      </span>
+
+      {/* Animated staggered letter wordmark with flowing cinema sheen */}
+      <span className="kino-wordmark font-serif font-normal text-[25px] sm:text-[28px] leading-none tracking-[0.04em] inline-flex items-baseline">
+        {KINO_LETTERS.map((ch, i) => (
+          <span
+            key={i}
+            className={`kino-char ${i < 4 ? "kino-char-accent" : "kino-char-light"}`}
+            style={{ "--i": i }}
+          >
+            {ch}
+          </span>
+        ))}
+      </span>
     </Link>
   );
 }

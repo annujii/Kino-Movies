@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
   const label = formatGenreLabel(slug);
   return {
     title: `Best ${label} Movies & Web Series List (2026)`,
-    description: `Discover top-rated ${label} movies, Hindi web series, Korean dramas, and complete season guides on StreamHub.`,
+    description: `Discover top-rated ${label} movies, Hindi web series, Korean dramas, and complete season guides on KINOMOVIES.`,
     keywords: [
       `best ${label.toLowerCase()} movies list 2026`,
       `top ${label.toLowerCase()} web series hindi`,

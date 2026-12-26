@@ -7,7 +7,7 @@ import { fetchCatalog, fetchGenres } from "@/lib/api";
 export const metadata = {
   title: "Movies Catalog — Bollywood, South Indian Hindi Dubbed & Hollywood",
   description:
-    "Browse Bollywood, South Indian Hindi dubbed movies 2026, and Hollywood releases by genre, language, rating, and year on StreamHub.",
+    "Browse Bollywood, South Indian Hindi dubbed movies 2026, and Hollywood releases by genre, language, rating, and year on KINOMOVIES.",
   keywords: [
     "south indian hindi dubbed movies list 2026",
     "bollywood movies catalog 2026",
