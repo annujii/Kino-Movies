@@ -1,6 +1,6 @@
 import { API_BASE } from "./constants";
 
-const DEFAULT_TIMEOUT_MS = 10000;
+const DEFAULT_TIMEOUT_MS = 18000;
 const MAX_MEM_CACHE = 200;
 
 // Lightweight plain-JSON in-isolate cache (NEVER share Promises/I/O across Cloudflare Worker requests!)
@@ -30,7 +30,10 @@ function cacheSet(key, data, ttlMs) {
   memCache.set(key, { data, storedAt: now, expiresAt: now + ttlMs });
 }
 
-async function safeFetchJson(path, { timeoutMs = DEFAULT_TIMEOUT_MS, revalidate = 0 } = {}) {
+async function safeFetchJson(
+  path,
+  { timeoutMs = DEFAULT_TIMEOUT_MS, revalidate = 0, retries = 0 } = {}
+) {
   const cacheTtlMs = revalidate > 0 ? revalidate * 1000 : 0;
   const cacheKey = `${API_BASE}${path}`;
 
@@ -39,47 +42,59 @@ async function safeFetchJson(path, { timeoutMs = DEFAULT_TIMEOUT_MS, revalidate 
     if (hit) return { data: hit, error: null, status: 200 };
   }
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
   const url = `${API_BASE}${path}`;
 
-  try {
-    const res = await fetch(url, { cache: "no-store", signal: controller.signal });
-    if (!res.ok) {
-      let detail = `Request failed (${res.status})`;
-      try {
-        const errBody = await res.json();
-        if (errBody?.detail) detail = String(errBody.detail);
-      } catch {
-        // ignore JSON parse error
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+      if (!res.ok) {
+        if (attempt < retries && [502, 503, 504].includes(res.status)) {
+          await new Promise((r) => setTimeout(r, 800));
+          continue;
+        }
+        let detail = `Request failed (${res.status})`;
+        try {
+          const errBody = await res.json();
+          if (errBody?.detail) detail = String(errBody.detail);
+        } catch {
+          // ignore JSON parse error
+        }
+        const stale = cacheTtlMs > 0 ? cacheGetStale(cacheKey) : null;
+        if (stale) return { data: stale, error: null, status: 200 };
+        return { data: null, error: detail, status: res.status };
+      }
+      const data = await res.json();
+      if (cacheTtlMs > 0) cacheSet(cacheKey, data, cacheTtlMs);
+      return { data, error: null, status: res.status };
+    } catch (err) {
+      if (attempt < retries) {
+        await new Promise((r) => setTimeout(r, 800));
+        continue;
       }
       const stale = cacheTtlMs > 0 ? cacheGetStale(cacheKey) : null;
       if (stale) return { data: stale, error: null, status: 200 };
-      return { data: null, error: detail, status: res.status };
+      const isTimeout = err?.name === "AbortError";
+      return {
+        data: null,
+        error: isTimeout
+          ? "Server is waking up — please wait a few seconds and refresh."
+          : "Server is waking up or unreachable. Please refresh in a moment.",
+        status: isTimeout ? 504 : 503,
+      };
+    } finally {
+      clearTimeout(timer);
     }
-    const data = await res.json();
-    if (cacheTtlMs > 0) cacheSet(cacheKey, data, cacheTtlMs);
-    return { data, error: null, status: res.status };
-  } catch (err) {
-    const stale = cacheTtlMs > 0 ? cacheGetStale(cacheKey) : null;
-    if (stale) return { data: stale, error: null, status: 200 };
-    const isTimeout = err?.name === "AbortError";
-    return {
-      data: null,
-      error: isTimeout
-        ? "Server response timed out. Please try again."
-        : "Backend API is unreachable. Ensure FastAPI server is running.",
-      status: isTimeout ? 504 : 503,
-    };
-  } finally {
-    clearTimeout(timer);
   }
 }
 
 export async function fetchHome() {
   const { data, error } = await safeFetchJson("/api/home", {
     revalidate: 180,
-    timeoutMs: 12000,
+    timeoutMs: 25000,
+    retries: 1,
   });
   return { data, error };
 }
@@ -94,7 +109,10 @@ export async function fetchCatalog(params = {}) {
   if (!qs.has("page")) qs.set("page", "1");
 
   const ttl = params.q ? 60 : 180;
-  const { data, error } = await safeFetchJson(`/api/catalog?${qs.toString()}`, { revalidate: ttl });
+  const { data, error } = await safeFetchJson(`/api/catalog?${qs.toString()}`, {
+    revalidate: ttl,
+    retries: 1,
+  });
   if (!data) {
     return {
       items: [],
@@ -119,7 +137,10 @@ export async function fetchLatest({ media_type = "all", language = "", page = 1 
   if (language) qs.set("language", language);
   qs.set("page", String(page));
 
-  const { data, error } = await safeFetchJson(`/api/latest?${qs.toString()}`, { revalidate: 180 });
+  const { data, error } = await safeFetchJson(`/api/latest?${qs.toString()}`, {
+    revalidate: 180,
+    retries: 1,
+  });
   if (!data) {
     return {
       items: [],
@@ -161,6 +182,7 @@ export async function fetchDetails(mediaType, id, { includeStreams = false, seas
   const suffix = qs.toString() ? `?${qs.toString()}` : "";
   return safeFetchJson(`/api/details/${encodeURIComponent(mediaType)}/${encodeURIComponent(id)}${suffix}`, {
     revalidate: includeStreams ? 60 : 300,
+    retries: 1,
   });
 }
 
