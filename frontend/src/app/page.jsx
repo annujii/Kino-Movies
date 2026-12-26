@@ -7,6 +7,7 @@ import HomeLiveSync from "@/components/HomeLiveSync";
 import LiveSyncBadge from "@/components/LiveSyncBadge";
 import MoodDiscovery from "@/components/MoodDiscovery";
 import Pagination from "@/components/Pagination";
+import PickedForYou from "@/components/PickedForYou";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import TopTenStrip from "@/components/TopTenStrip";
 import {
@@ -107,6 +108,9 @@ export default async function HomePage({ searchParams }) {
 
       {/* Continue Watching (shows automatically when user has history) */}
       {isHome && <ContinueWatching />}
+
+      {/* Personalized "Picked for you" shelf (only after cookie consent) */}
+      {isHome && <PickedForYou />}
 
       {/* Hindi Priority Shelves — front & center! */}
       {isHome && (

@@ -15,6 +15,7 @@ export default async function sitemap() {
     { path: "/roulette", priority: 0.85, freq: "weekly" },
     { path: "/catalog", priority: 0.82, freq: "daily" },
     { path: "/watchlist", priority: 0.6, freq: "monthly" },
+    { path: "/privacy", priority: 0.4, freq: "monthly" },
   ];
 
   const langRoutes = LANGUAGES.map((l) => ({

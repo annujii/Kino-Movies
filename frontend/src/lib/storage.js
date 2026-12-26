@@ -1,3 +1,5 @@
+import { recordInterest } from "./consent";
+
 const WATCHLIST_KEY = "streamhub_watchlist_v1";
 const HISTORY_KEY = "streamhub_history_v1";
 const SERVER_KEY = "streamhub_preferred_server_v1";
@@ -55,6 +57,11 @@ export function toggleWatchlist(item) {
     added_at: Date.now(),
   };
   writeJson(WATCHLIST_KEY, [entry, ...list].slice(0, 100));
+  recordInterest({
+    genre: entry.primary_genre,
+    language: item.language_name || (Array.isArray(item.audio_tags) ? item.audio_tags[0] : ""),
+    mediaType: keyType,
+  });
   return true;
 }
 
@@ -81,6 +88,11 @@ export function addToHistory(item, { season = 1, episode = 1, serverId = "" } = 
     watched_at: Date.now(),
   };
   writeJson(HISTORY_KEY, [entry, ...list].slice(0, MAX_HISTORY));
+  recordInterest({
+    genre: entry.primary_genre,
+    language: item.language_name || (Array.isArray(item.audio_tags) ? item.audio_tags[0] : ""),
+    mediaType: keyType,
+  });
 }
 
 export function removeFromHistory(mediaType, id) {

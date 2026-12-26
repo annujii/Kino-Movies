@@ -133,7 +133,12 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] text-[var(--muted)]">
-          <p>© {year} KINOMOVIES. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p>© {year} KINOMOVIES. All rights reserved.</p>
+            <Link href="/privacy" prefetch={false} className="hover:text-[var(--text)] transition-colors">
+              Privacy &amp; Cookies
+            </Link>
+          </div>
           <ScrollToTop />
         </div>
       </div>

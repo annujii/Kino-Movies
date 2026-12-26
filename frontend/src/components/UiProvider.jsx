@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { getWatchlist, isInWatchlist, toggleWatchlist } from "@/lib/storage";
 import { getTasteProfile } from "@/lib/taste";
+import CookieBanner from "./CookieBanner";
 
 export const SPOTLIGHT_ACCENTS = [
   "#FFC46B",
@@ -253,6 +254,8 @@ export default function UiProvider({ children }) {
         onClose={() => setPreviewItem(null)}
         notify={notify}
       />
+
+      <CookieBanner />
 
       {/* Quiet toast stack */}
       <div
