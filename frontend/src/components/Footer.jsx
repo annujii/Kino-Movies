@@ -5,7 +5,7 @@ import ScrollToTop from "./ScrollToTop";
 const PLATFORM_HIGHLIGHTS = [
   {
     title: "Auto-synced catalog",
-    desc: "New movies, series, and anime refresh automatically every 15 minutes across trending feeds.",
+    desc: "New movies, series, and anime refresh automatically every 30 minutes across trending feeds.",
   },
   {
     title: "Live server probing",

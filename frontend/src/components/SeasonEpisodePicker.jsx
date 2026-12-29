@@ -216,10 +216,12 @@ export default function SeasonEpisodePicker({
   if (!seasons || seasons.length === 0) return null;
 
   const langSuffix = selectedLang ? `&lang=${encodeURIComponent(selectedLang)}` : "";
-  const totalInSeason = activeEpisodes.length || activeSeasonMeta?.episode_count || 0;
+  const isBusy = loading || groupLoading;
+  const totalInSeason = isBusy
+    ? activeSeasonMeta?.episode_count || 0
+    : activeEpisodes.length || activeSeasonMeta?.episode_count || 0;
   const watchedCount = watchedEps.filter((n) => n <= totalInSeason).length;
   const watchedPct = totalInSeason > 0 ? Math.round((watchedCount / totalInSeason) * 100) : 0;
-  const isBusy = loading || groupLoading;
 
   return (
     <section id="episodes" className="pt-8 hairline-t space-y-8">

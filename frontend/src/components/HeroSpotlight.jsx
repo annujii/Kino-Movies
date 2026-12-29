@@ -172,11 +172,11 @@ export default function HeroSpotlight({ items = [] }) {
         {/* Clean dark gradients keeping left text and right 5-item rail ultra-legible */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#07090D]/95 via-[#07090D]/68 to-[#07090D]/42"
+          className="absolute inset-0 bg-gradient-to-r from-[#07090D]/95 via-[#07090D]/76 sm:via-[#07090D]/68 to-[#07090D]/48 sm:to-[#07090D]/42"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#07090D]/90 via-transparent to-[#07090D]/28"
+          className="absolute inset-0 bg-gradient-to-t from-[#07090D]/95 via-[#07090D]/32 sm:via-transparent to-[#07090D]/35 sm:to-[#07090D]/28"
         />
 
         {/* Framed Inner Layout: Left Feature Copy + Right Vertical 5-Slide Rail */}
